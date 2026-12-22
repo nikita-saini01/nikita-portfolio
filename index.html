@@ -31,8 +31,26 @@
     .contact .hero-cta { opacity: 1; justify-content: center; flex-wrap: wrap; }
     footer { text-align: center; padding: 24px; color: var(--text-dim); font-family: var(--mono); font-size: .8rem; }
   </style>
+  <style>
+    /* zig-zag projects */
+    .projects .project-grid { grid-template-columns: 1fr; gap: 48px; }
+    .projects .project-card { display: grid; grid-template-columns: 1.1fr 1fr; transform: none !important; }
+    .projects .project-card:hover { scale: 1.01 !important; }
+    .project-shot { position: relative; min-height: 300px; overflow: hidden; display: grid; place-items: center; background: #15151a; color: var(--text-dim); font-family: var(--mono); }
+    .project-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .5s ease; }
+    .project-card:hover .project-shot img { scale: 1.06; }
+    .projects .project-card:nth-child(even) .project-shot { order: 2; }
+    .project-badge { font-family: var(--display); color: var(--warm); font-size: 1.15rem; margin-bottom: 14px; }
+    .projects .project-desc { flex-grow: 0; }
+    .projects .project-card-body { justify-content: center; }
+    @media (max-width: 800px) {
+      .projects .project-card { grid-template-columns: 1fr; }
+      .projects .project-card:nth-child(even) .project-shot { order: 0; }
+      .project-shot { min-height: 200px; }
+    }
+  </style>
 </head>
-
+<script src="skills3d.js" defer></script>
 <body>
 
   <div class="noise-overlay"></div>
@@ -141,8 +159,10 @@
 
         <article class="project-card">
           <div class="project-card-glow"></div>
+          <div class="project-shot"><span>Screenshot</span><img src="shots/violence.png" alt="" loading="lazy" onerror="this.remove()"></div>
           <div class="project-card-body">
             <h3 class="project-title">Violence Detection in Videos</h3>
+            <p class="project-badge">~89% validation accuracy</p>
             <p class="project-desc">
               A deep learning pipeline that flags violent activity in video footage by
               combining CNN-based spatial feature extraction with an LSTM to model
@@ -176,8 +196,10 @@
 
         <article class="project-card">
           <div class="project-card-glow"></div>
+          <div class="project-shot"><span>Screenshot</span><img src="shots/ops.png" alt="" loading="lazy" onerror="this.remove()"></div>
           <div class="project-card-body">
             <h3 class="project-title">AI Personal Ops</h3>
+            <p class="project-badge">3-model Gemini fallback</p>
             <p class="project-desc">
               A full-stack AI web app that turns a goal into an action plan, with streaming
               responses from the Gemini API, saved goal history and PDF export.
@@ -219,8 +241,10 @@
 
         <article class="project-card">
           <div class="project-card-glow"></div>
+          <div class="project-shot"><span>Screenshot</span><img src="shots/portfolio.png" alt="" loading="lazy" onerror="this.remove()"></div>
           <div class="project-card-body">
             <h3 class="project-title">Personal Portfolio Website</h3>
+            <p class="project-badge">Built from scratch</p>
             <p class="project-desc">
               This site — an interactive, cinematic portfolio built from scratch with a
               3D particle hero, cursor-driven tilt and parallax, and scroll-based
@@ -305,7 +329,7 @@
       <h2 class="section-heading">Contact</h2>
       <p>Internship, project or hackathon team-up? Write to me.</p>
       <div class="hero-cta">
-        <a href="mailto:nikitasaini.dev@gmail.com" class="btn btn-primary">Email me</a>
+        <a href="niki35002@gmail.com" class="btn btn-primary">Email me</a>
         <a href="https://github.com/nikita-saini01" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
         <a href="https://www.linkedin.com/in/nikita-saini-888787323" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
       </div>
