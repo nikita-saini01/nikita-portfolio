@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nikita Saini, AI/ML and full-stack developer at IIIT Kota. Projects, skills and contact.">
   <title>Nikita Saini — Portfolio</title>
 
   <!-- Fonts loaded from Google Fonts CDN. This is the actual fix for
@@ -17,6 +18,19 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <style>
+    .more { position: relative; padding: 100px 24px; }
+    .more-inner { max-width: 1100px; margin: 0 auto; }
+    .more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 40px; }
+    .more-card { border: 1px solid var(--border); border-radius: 16px; padding: 24px; color: var(--text-body); font-family: 'Outfit', sans-serif; line-height: 1.6; }
+    .more-card h3 { color: var(--warm); font-size: 1.1rem; margin-bottom: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
+    .chips li { border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; color: var(--text); font-family: var(--mono); font-size: .85rem; }
+    .contact { text-align: center; }
+    .contact p { color: var(--text-body); margin: 16px 0 28px; }
+    .contact .hero-cta { opacity: 1; justify-content: center; flex-wrap: wrap; }
+    footer { text-align: center; padding: 24px; color: var(--text-dim); font-family: var(--mono); font-size: .8rem; }
+  </style>
 </head>
 
 <body>
@@ -79,7 +93,7 @@
         <div class="about-col-left">
           <h2 class="about-heading" id="aboutHeading">About Me</h2>
           <p class="about-bio">
-            I'm a full-stack software engineer who builds fast, reliable, and scalable
+            I'm an AI &amp; Data Engineering undergraduate at IIIT Kota who builds fast, reliable, and scalable
             web applications — from clean, well-architected backends to polished,
             production-ready interfaces. I care deeply about writing maintainable code
             and designing systems that hold up under real-world use.
@@ -156,16 +170,6 @@
                 </svg>
                 Code
               </a>
-              <!-- TODO: replace href="#" with the live demo link once deployed -->
-              <a href="#" target="_blank" rel="noopener" class="project-btn project-btn-live">
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z" />
-                  <path
-                    d="M3.5 3A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9a.75.75 0 0 0-1.5 0v3.5h-8v-8H7A.75.75 0 0 0 7 3H3.5Z" />
-                </svg>
-                Live
-              </a>
             </div>
           </div>
         </article>
@@ -173,16 +177,15 @@
         <article class="project-card">
           <div class="project-card-glow"></div>
           <div class="project-card-body">
-            <h3 class="project-title">Text-to-Goal Generator</h3>
+            <h3 class="project-title">AI Personal Ops</h3>
             <p class="project-desc">
-              An NLP-driven tool that takes free-form text input and converts it into a
-              clear, structured goal — turning unstructured notes and thoughts into a
-              concrete, actionable objective.
+              A full-stack AI web app that turns a goal into an action plan, with streaming
+              responses from the Gemini API, saved goal history and PDF export.
             </p>
             <div class="project-tags">
-              <span class="project-tag">Python</span>
-              <span class="project-tag">NLP</span>
-              <span class="project-tag">Text Processing</span>
+              <span class="project-tag">Next.js</span>
+              <span class="project-tag">TypeScript</span>
+              <span class="project-tag">Gemini API</span>
             </div>
             <div class="project-actions">
               <a href="https://github.com/nikita-saini01/-ai-personal-ops" target="_blank" rel="noopener"
@@ -261,6 +264,55 @@
       </div>
     </div>
   </section>
+
+  <section class="more snap-section-proximity" id="skills">
+    <div class="more-inner">
+      <h2 class="section-heading">Skills</h2>
+      <div class="more-grid">
+        <div class="more-card"><h3>Languages</h3><ul class="chips"><li>C</li><li>C++</li><li>Python</li><li>JavaScript</li><li>SQL</li></ul></div>
+        <div class="more-card"><h3>ML &amp; DL</h3><ul class="chips"><li>TensorFlow</li><li>Keras</li><li>PyTorch</li><li>Scikit-learn</li><li>OpenCV</li><li>Hugging Face</li><li>CNN</li><li>LSTM</li><li>RNN</li><li>Transfer Learning</li></ul></div>
+        <div class="more-card"><h3>Full-Stack</h3><ul class="chips"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>REST APIs</li><li>Vercel</li></ul></div>
+        <div class="more-card"><h3>Tools</h3><ul class="chips"><li>Git</li><li>GitHub</li><li>Jupyter</li><li>Colab</li><li>Kaggle</li><li>VS Code</li><li>Excel</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="more snap-section-proximity" id="experience">
+    <div class="more-inner">
+      <h2 class="section-heading">Experience</h2>
+      <div class="more-grid">
+        <div class="more-card"><h3>Camera Lead, Neon Cinematics</h3><p>IIIT Kota, Aug 2024 – Jun 2026. Led visual production for 10+ campus events with a 5-member crew.</p></div>
+        <div class="more-card"><h3>Video Editing Lead, Fit India Club</h3><p>IIIT Kota, Aug 2024 – Jun 2026. Produced 20+ promotional videos and improved average reach by about 35%.</p></div>
+        <div class="more-card"><h3>Social Media Lead, Paryavaran Shakti</h3><p>IIIT Kota, Aug 2024 – Jun 2026. Grew the club’s following by about 40% in 6 months.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="more snap-section-proximity" id="education">
+    <div class="more-inner">
+      <h2 class="section-heading">Education</h2>
+      <div class="more-grid">
+        <div class="more-card"><h3>IIIT Kota</h3><p>B.Tech in AI &amp; Data Engineering, 2024 – 2028</p></div>
+        <div class="more-card"><h3>BPR International Public School</h3><p>Class XII (CBSE), 2023 – 2024, 88%</p></div>
+        <div class="more-card"><h3>Mahant Prabhat Puri Girls Sr. Sec. School</h3><p>Class X (HBSE), 2021 – 2022, 94%</p></div>
+        <div class="more-card"><h3>Certifications</h3><p>Summer Analytics (IIT Guwahati), GenAI Data Analytics (Tata, Forage), SQL and Relational Databases (IBM)</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="more contact snap-section-proximity" id="contact">
+    <div class="more-inner">
+      <h2 class="section-heading">Contact</h2>
+      <p>Internship, project or hackathon team-up? Write to me.</p>
+      <div class="hero-cta">
+        <a href="mailto:nikitasaini.dev@gmail.com" class="btn btn-primary">Email me</a>
+        <a href="https://github.com/nikita-saini01" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+        <a href="https://www.linkedin.com/in/nikita-saini-888787323" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Nikita Saini</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>

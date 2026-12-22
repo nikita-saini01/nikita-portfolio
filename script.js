@@ -170,11 +170,10 @@
   const camera = new THREE.PerspectiveCamera(60, w / h, 0.1, 1000);
   camera.position.z = 5;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
   renderer.setSize(w, h);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-  const PARTICLE_COUNT = window.innerWidth < 800 ? 150 : 280;
+  renderer.setPixelRatio(1);
+ const PARTICLE_COUNT = window.innerWidth < 800 ? 80 : 140;
   const positions = new Float32Array(PARTICLE_COUNT * 3);
   const sizes = new Float32Array(PARTICLE_COUNT);
   const phases = new Float32Array(PARTICLE_COUNT);
@@ -297,7 +296,7 @@
     camera.position.y += (targetCamY - camera.position.y) * 0.14;
     camera.lookAt(0, 0, 0);
 
-    renderer.render(scene, camera);
+    if (window.scrollY < hero.offsetHeight) 
     requestAnimationFrame(animate);
   }
   animate();
@@ -582,3 +581,18 @@
     .to('.section-heading', { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }, '-=0.4')
     .to(cards, { y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: 'power3.out' }, '-=0.35');
 })();
+
+
+
+// Project cards: mouse ke saath tilt
+if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${-y * 10}deg) rotateY(${x * 10}deg)`;
+    });
+    card.addEventListener('mouseleave', () => card.style.transform = '');
+  });
+}
