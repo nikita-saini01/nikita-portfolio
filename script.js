@@ -49,16 +49,15 @@
   const ring = document.getElementById('cursorRing');
   if (!dot || !ring) return;
 
-    let mouseX = 0, mouseY = 0;
+  let mouseX = 0, mouseY = 0;
   let ringX = 0, ringY = 0;
-  let last = performance.now();
   let active = false;
 
   document.addEventListener('mousemove', e => {
     mouseX = e.clientX; mouseY = e.clientY;
-    dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+    dot.style.left = mouseX + 'px';
+    dot.style.top = mouseY + 'px';
     if (!active) {
-      ringX = mouseX; ringY = mouseY;   // jump to cursor on first move
       dot.classList.add('active');
       ring.classList.add('active');
       active = true;
@@ -70,17 +69,14 @@
     active = false;
   });
 
-  function raf(now) {
-    // time-based easing: even if frames drop, the ring still catches up quickly
-    const dt = Math.min(now - last, 100);
-    last = now;
-    const k = 1 - Math.pow(1 - 0.25, dt / 16.67);
-    ringX += (mouseX - ringX) * k;
-    ringY += (mouseY - ringY) * k;
-    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+  function raf() {
+    ringX += (mouseX - ringX) * 0.18;
+    ringY += (mouseY - ringY) * 0.18;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
     requestAnimationFrame(raf);
   }
-  requestAnimationFrame(raf);
+  raf();
 
   document.querySelectorAll('a, button, .scroll-hint').forEach(el => {
     el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
@@ -173,7 +169,8 @@
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
   renderer.setSize(w, h);
   renderer.setPixelRatio(1);
- const PARTICLE_COUNT = window.innerWidth < 800 ? 80 : 140;
+
+  const PARTICLE_COUNT = window.innerWidth < 800 ? 80 : 140;
   const positions = new Float32Array(PARTICLE_COUNT * 3);
   const sizes = new Float32Array(PARTICLE_COUNT);
   const phases = new Float32Array(PARTICLE_COUNT);
@@ -266,10 +263,10 @@
     // Rotation (as before, slightly stronger) plus an actual camera
     // position shift, so the field visibly drifts left/right/up/down
     // with the cursor instead of only tilting in place.
-    targetRotY = mouseX * 0.28;
-    targetRotX = mouseY * 0.18;
-    targetCamX = -mouseX * 2.6;
-    targetCamY = mouseY * 1.8;
+    targetRotY = mouseX * 0.14;
+    targetRotX = mouseY * 0.09;
+    targetCamX = -mouseX * 1.4;
+    targetCamY = mouseY * 1.0;
     moveBoost = 1;
   });
   hero.addEventListener('mouseleave', () => { targetRotX = 0; targetRotY = 0; targetCamX = 0; targetCamY = 0; });
@@ -287,16 +284,17 @@
     const t = clock.getElapsedTime();
     material.uniforms.uTime.value = t;
 
-        // Movement only follows the cursor — no automatic drift
-    points.rotation.y += (targetRotY - points.rotation.y) * 0.12;
-    points.rotation.x += (targetRotX - points.rotation.x) * 0.12;
-    points.rotation.z = 0;
+    const speed = 1 + moveBoost * 2.5;
+    points.rotation.y += (targetRotY - points.rotation.y) * 0.02 + 0.0012 * speed;
+    points.rotation.x += (targetRotX - points.rotation.x) * 0.02 + Math.sin(t * 0.08) * 0.00015 * speed;
+    points.rotation.z = Math.sin(t * 0.03) * 0.02;
     lines.rotation.copy(points.rotation);
-    camera.position.x += (targetCamX - camera.position.x) * 0.14;
-    camera.position.y += (targetCamY - camera.position.y) * 0.14;
+    camera.position.x += (targetCamX - camera.position.x) * 0.04;
+    camera.position.y += (targetCamY - camera.position.y) * 0.04;
     camera.lookAt(0, 0, 0);
+    moveBoost *= 0.97;
 
-    if (window.scrollY < hero.offsetHeight) 
+    if (window.scrollY < hero.offsetHeight) renderer.render(scene, camera);
     requestAnimationFrame(animate);
   }
   animate();
@@ -582,17 +580,60 @@
     .to(cards, { y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: 'power3.out' }, '-=0.35');
 })();
 
+// ==============================
+// Projects — like button (persisted per browser via localStorage)
+// ==============================
+(function () {
+  const buttons = document.querySelectorAll('.project-btn-like');
+  if (!buttons.length) return;
 
+  const STORE_KEY = 'portfolio_project_likes';
 
-// Project cards: mouse ke saath tilt
-if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-  document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(900px) rotateX(${-y * 10}deg) rotateY(${x * 10}deg)`;
+  function readStore() {
+    try {
+      return JSON.parse(localStorage.getItem(STORE_KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function writeStore(data) {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    } catch (e) {
+      // Storage unavailable (private browsing, quota, etc.) — the button
+      // still works for the current page view, it just won't persist.
+    }
+  }
+
+  const store = readStore();
+
+  buttons.forEach((btn) => {
+    const id = btn.dataset.project;
+    const countEl = btn.querySelector('.like-count');
+    const entry = store[id] || { liked: false, count: 0 };
+
+    countEl.textContent = entry.count;
+    if (entry.liked) {
+      btn.classList.add('liked');
+      btn.setAttribute('aria-pressed', 'true');
+    }
+
+    btn.addEventListener('click', () => {
+      const current = store[id] || { liked: false, count: 0 };
+      current.liked = !current.liked;
+      current.count = Math.max(0, current.count + (current.liked ? 1 : -1));
+      store[id] = current;
+      writeStore(store);
+
+      countEl.textContent = current.count;
+      btn.classList.toggle('liked', current.liked);
+      btn.setAttribute('aria-pressed', String(current.liked));
+
+      btn.classList.remove('pulse');
+      // Re-trigger the pulse animation on every click
+      void btn.offsetWidth;
+      btn.classList.add('pulse');
     });
-    card.addEventListener('mouseleave', () => card.style.transform = '');
   });
-}
+})();

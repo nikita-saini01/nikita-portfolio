@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Nikita Saini, AI/ML and full-stack developer at IIIT Kota. Projects, skills and contact.">
   <title>Nikita Saini — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <!-- Fonts loaded from Google Fonts CDN. This is the actual fix for
      "font style not changing": the CSS @font-face rules pointed at
@@ -49,8 +50,58 @@
       .project-shot { min-height: 200px; }
     }
   </style>
+  <style>
+    #logoStage { margin-top:36px; }
+    .tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-bottom:40px; }
+    .tabs button { padding:10px 24px; border-radius:999px; border:1px solid var(--border); background:#101012; color:var(--text); font:600 .95rem 'Outfit',sans-serif; cursor:pointer; }
+    .tabs button.on { background:#d9b98c; border-color:#d9b98c; color:#111; box-shadow:0 0 24px rgba(217,185,140,.45); }
+    .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:20px; }
+    .tool { display:flex; flex-direction:column; align-items:center; gap:14px; padding:28px 10px; border-radius:20px; background:#101012; border:1px solid rgba(217,185,140,.35); transition:transform .15s, border-color .3s, box-shadow .3s; transform-style:preserve-3d; }
+    .tool[hidden] { display:none; }
+    .tool:hover { border-color:#d9b98c; box-shadow:0 12px 30px rgba(217,185,140,.25); }
+    .logo3d { position:relative; width:52px; height:52px; transform-style:preserve-3d; }
+    .logo3d img { position:absolute; inset:0; width:100%; height:100%; }
+    .logo3d b { display:grid; place-items:center; height:100%; border-radius:12px; background:#d9b98c; color:#111; font:700 1.5rem 'Outfit',sans-serif; }
+    .tool span { font-family:'Outfit',sans-serif; color:var(--text); }
+    .extra { justify-content:center; margin-top:40px; }
+    .blob, .about-blobs, .projects-blobs { display:none !important; }
+    /* vertical tabs + hamesha 3D logos */
+    #logoStage { display:grid; grid-template-columns:180px 1fr; gap:32px; align-items:start; }
+    .tabs { flex-direction:column; flex-wrap:nowrap; margin:0; position:sticky; top:110px; }
+    .tabs button { text-align:left; }
+    .extra { grid-column:1 / -1; }
+    .logo3d { animation:turn 3.5s ease-in-out infinite alternate; }
+    @keyframes turn { from { transform:rotateY(-35deg) } to { transform:rotateY(35deg) } }
+    @media (max-width:700px) {
+      #logoStage { grid-template-columns:1fr; }
+      .tabs { flex-direction:row; flex-wrap:wrap; position:static; }
+    }
+    body::after { display:none !important; }
+    /* box hatao, sirf 3D logo */
+    .cards { gap:36px 16px; }
+    .tool, .tool:hover { background:none; border:0; box-shadow:none; padding:12px 0; gap:22px; }
+    .logo3d { width:76px; height:76px; }
+    .tool:hover .logo3d { filter:none; scale:1.2; }
+    .tool:hover span { color:var(--warm); }
+    /* Technical Skills heading */
+    #skills .tech-title { margin-bottom:0; font-family:'Outfit',sans-serif; font-weight:600; font-size:clamp(2.2rem,5vw,3.6rem); letter-spacing:-.02em; text-transform:none; text-align:center; color:#f4f4f6; }
+    .tech-title em { font-style:normal; background:linear-gradient(90deg,#f3dcb8,#d9b98c,#a98a5f,#f3dcb8); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; text-shadow:none; animation:shimmer 5s linear infinite; }
+    @keyframes shimmer { to { background-position:200% center } }
+    .tech-sub { text-align:center; margin-top:8px; font:400 .85rem var(--mono); letter-spacing:.3em; text-transform:uppercase; color:var(--text-dim); }
+    .tech-sub::after { content:""; display:block; width:60px; height:3px; margin:18px auto 0; border-radius:3px; background:#d9b98c; transition:width .4s; }
+    #skills .more-inner:has(.tech-title:hover) .tech-sub::after { width:220px; }
+    /* ---- fonts: hero aur nav ko chhod ke ---- */
+    :is(.about, .projects, .more, footer), :is(.about, .projects, .more, footer) *:not(svg):not(path) { font-family:'Plus Jakarta Sans', system-ui, sans-serif !important; }
+    :is(.about, .projects, .more, footer) :is(h2, h2 *, h3, .project-badge) { font-family:'Syne', system-ui, sans-serif !important; }
+    :is(.about, .projects, .more, footer) :is(.section-heading, .about-heading) { font-size:clamp(2.3rem,5vw,3.5rem) !important; font-weight:800 !important; letter-spacing:-.01em !important; text-transform:none !important; }
+    :is(.about, .projects, .more, footer) :is(.project-title, .more-card h3) { font-size:1.4rem !important; font-weight:700 !important; }
+    :is(.about, .projects, .more, footer) :is(.about-bio, .project-desc, .more-card p) { font-size:1.02rem !important; line-height:1.75 !important; }
+    :is(.about, .projects, .more, footer) :is(.section-eyebrow, .tech-sub) { font-size:.8rem !important; font-weight:600 !important; letter-spacing:.25em !important; text-transform:uppercase; }
+    :is(.about, .projects, .more, footer) :is(.btn, .tabs button, .tool span, .project-btn) { font-size:.95rem !important; font-weight:600 !important; }
+    :is(.about, .projects, .more, footer) .project-tag { font-size:.8rem !important; }
+  </style>
 </head>
-<script src="skills3d.js" defer></script>
+
 <body>
 
   <div class="noise-overlay"></div>
@@ -291,7 +342,8 @@
 
   <section class="more snap-section-proximity" id="skills">
     <div class="more-inner">
-      <h2 class="section-heading">Skills</h2>
+      <h2 class="section-heading tech-title">Technical <em>Skills</em></h2>
+      <p class="tech-sub">What I build with</p>
       <div class="more-grid">
         <div class="more-card"><h3>Languages</h3><ul class="chips"><li>C</li><li>C++</li><li>Python</li><li>JavaScript</li><li>SQL</li></ul></div>
         <div class="more-card"><h3>ML &amp; DL</h3><ul class="chips"><li>TensorFlow</li><li>Keras</li><li>PyTorch</li><li>Scikit-learn</li><li>OpenCV</li><li>Hugging Face</li><li>CNN</li><li>LSTM</li><li>RNN</li><li>Transfer Learning</li></ul></div>
@@ -329,7 +381,7 @@
       <h2 class="section-heading">Contact</h2>
       <p>Internship, project or hackathon team-up? Write to me.</p>
       <div class="hero-cta">
-        <a href="niki35002@gmail.com" class="btn btn-primary">Email me</a>
+        <a href="mailto:nikitasaini.dev@gmail.com" class="btn btn-primary">Email me</a>
         <a href="https://github.com/nikita-saini01" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
         <a href="https://www.linkedin.com/in/nikita-saini-888787323" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
       </div>
@@ -342,6 +394,62 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="script.js" defer></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.querySelector('#skills .more-grid');
+    if (!grid) return;
+    // category: [icon, naam]. Koi skill hatani ho to uski entry delete kar do.
+    const groups = {
+      'Languages': [['cplusplus','C++'],['c','C'],['python','Python'],['java','Java'],['javascript','JavaScript'],['typescript','TypeScript']],
+      'ML & DL': [['tensorflow','TensorFlow'],['pytorch','PyTorch'],['keras','Keras'],['scikitlearn','Scikit-learn'],['opencv','OpenCV']],
+      'Frontend': [['html5','HTML'],['css3','CSS'],['react','React.js'],['nextjs','Next.js'],['tailwindcss','Tailwind CSS'],['threejs','Three.js']],
+      'Backend': [['nodejs','Node.js'],['express','Express.js'],['fastapi','FastAPI']],
+      'Databases': [['mysql','MySQL'],['mongodb','MongoDB']],
+      'Tools': [['','Tableau'],['git','Git'],['github','GitHub'],['vercel','Vercel'],['vscode','VS Code'],['jupyter','Jupyter'],['kaggle','Kaggle'],['','Colab'],['','Excel']]
+    };
+    const stage = document.createElement('div');
+    stage.id = 'logoStage';
+    const tabs = document.createElement('div');
+    tabs.className = 'tabs';
+    const cards = document.createElement('div');
+    cards.className = 'cards';
+
+    Object.entries(groups).forEach(([group, list]) => list.forEach(([id, name]) => {
+      const card = document.createElement('div');
+      card.className = 'tool';
+      card.dataset.group = group;
+      const inv = ['github','vercel','nextjs','express','threejs'].includes(id) ? 'invert(1) ' : '';
+      const logo = id
+        ? Array.from({ length: 5 }, (_, k) => `<img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/${id}/${id}-original.svg" alt="" style="transform:translateZ(${(k - 4) * 2}px);filter:${inv}brightness(${k === 4 ? 1 : .45})">`).join('')
+        : `<b>${name[0]}</b>`;
+      card.innerHTML = `<div class="logo3d">${logo}</div><span>${name}</span>`;
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = `perspective(600px) rotateX(${-y * 20}deg) rotateY(${x * 20}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => card.style.transform = '');
+      cards.appendChild(card);
+    }));
+
+    ['All', ...Object.keys(groups)].forEach((label, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      if (!i) b.className = 'on';
+      b.onclick = () => {
+        tabs.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+        cards.querySelectorAll('.tool').forEach(c => c.hidden = label !== 'All' && c.dataset.group !== label);
+        window.ScrollTrigger?.refresh();
+      };
+      tabs.appendChild(b);
+    });
+
+    stage.append(tabs, cards);
+    grid.after(stage);
+    grid.style.display = 'none';
+  });
+  </script>
 </body>
 
 </html>
